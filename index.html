@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leaf wakeskates</title>
+  <meta name="description" content="Design your own Leaf wakeskate in 360° and see it at true size with AR.">
+  <link rel="icon" type="image/png" href="./src/assets/logos/logo2-black.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sniglet:wght@400;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./src/style.css">
+  <style>
+    .hero { position: relative; min-height: calc(100svh - 72px); display: grid; place-items: center; overflow: hidden; background: #0b1a17; color: #fff; text-align: center; padding: 48px 16px; }
+    .hero .bg { position: absolute; inset: 0; background: url('./src/assets/swamp.jpg') center / cover no-repeat; }
+    .hero .copy { position: relative; display: flex; flex-direction: column; align-items: center; gap: 18px; max-width: 640px; }
+    .hero img.mark { width: min(280px, 60vw); opacity: .9; }
+    .hero h2 { margin: 0; font: 800 clamp(34px, 6vw, 52px)/1.05 var(--display); text-wrap: balance; }
+    .hero p { margin: 0; font-size: 17px; color: #d6e8dc; }
+    .cta { display: inline-flex; align-items: center; height: 52px; padding: 0 28px; border-radius: 26px; background: #fff; color: var(--ink); font-weight: 700; text-decoration: none; }
+    .cta:hover { background: #e3e8e4; }
+  </style>
+</head>
+<body>
+  <header class="bar">
+    <a href="./" class="brand" aria-label="Leaf home"><img src="./src/assets/logos/logo1.png" alt="LEAF"></a>
+    <h1>Leaf wakeskates</h1>
+    <span class="dims"></span>
+  </header>
+  <main class="hero">
+    <div class="bg" aria-hidden="true"></div>
+    <div class="copy">
+      <img class="mark" src="./src/assets/logos/logo2-white.png" alt="">
+      <h2>Design your own wakeskate</h2>
+      <p>Pick colors, Leaf art or your own design, spin it in 360°, then drop it in your room with AR.</p>
+      <a class="cta" href="./demo/">Build your wakeskate</a>
+    </div>
+  </main>
+</body>
+</html>

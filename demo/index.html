@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Build your wakeskate · Leaf</title>
+  <meta name="description" content="Customize a Leaf wakeskate in 360°, then see it at true size in your space with AR.">
+  <link rel="icon" type="image/png" href="../src/assets/logos/logo2-black.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sniglet:wght@400;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../src/style.css">
+</head>
+<body>
+  <header class="bar">
+    <a href="../" class="brand" aria-label="Leaf home"><img src="../src/assets/logos/logo1.png" alt="LEAF"></a>
+    <h1>Build your wakeskate</h1>
+    <span class="dims">42.5 × 16 in · 2.1 in rocker · 1 in thick</span>
+    <button type="button" id="share" class="btn-outline">Copy share link</button>
+  </header>
+
+  <main class="app">
+    <section class="stage" id="stage" aria-label="3D wakeskate viewer">
+      <div class="bg" aria-hidden="true"></div>
+      <img class="watermark" src="../src/assets/logos/logo2-white.png" alt="" aria-hidden="true">
+      <div class="vignette" aria-hidden="true"></div>
+      <canvas id="c" aria-label="Drag to spin the wakeskate"></canvas>
+      <div class="dof" aria-hidden="true"></div>
+      <p class="hint" id="hint">Drag to spin. Tap a red dot to zoom in.</p>
+      <div id="hotspots"></div>
+      <div class="zoombar" id="zoombar" hidden>
+        <span id="zoomLabel">Close-up</span>
+        <button type="button" id="unzoom" class="btn-solid">Back to 360°</button>
+      </div>
+      <div class="arpanel" id="arpanel" hidden role="dialog" aria-labelledby="arTitle">
+        <h2 id="arTitle">See it in your space</h2>
+        <p id="arText">AR works on phones and tablets. Scan to open this board on your phone.</p>
+        <img id="qr" alt="QR code that opens this design on a phone" width="180" height="180">
+        <button type="button" id="arClose" class="btn-outline">Close</button>
+      </div>
+      <div class="modes" role="group" aria-label="View mode">
+        <button type="button" id="mOrbit" class="on" aria-pressed="true">360° orbit</button>
+        <button type="button" id="mAR" aria-pressed="false">View in your space (AR)</button>
+      </div>
+      <model-viewer id="mv" ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor" ar-scale="fixed" camera-controls shadow-intensity="1" alt="Your customized wakeskate"></model-viewer>
+    </section>
+
+    <aside class="panel" aria-label="Customize">
+      <div class="tabs" id="tabs" role="tablist">
+        <button type="button" role="tab" data-face="top">Top</button>
+        <button type="button" role="tab" data-face="bottom">Bottom</button>
+        <button type="button" role="tab" data-face="edge">Edge</button>
+      </div>
+
+      <section id="graphicBlock">
+        <h3 id="graphicTitle">Top graphic</h3>
+        <div class="pills" id="modes"></div>
+      </section>
+
+      <section id="colorBlock">
+        <h3 id="colorTitle">Pick a color</h3>
+        <div class="swatches" id="swatches"></div>
+        <p class="muted" id="colorName"></p>
+      </section>
+
+      <section id="artBlock" hidden>
+        <h3>Leaf art presets</h3>
+        <div class="presets" id="presets"></div>
+      </section>
+
+      <section id="uploadBlock" hidden>
+        <h3>Your own graphic</h3>
+        <label for="upload" class="drop">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg>
+          <span class="drop-title" id="uploadTitle">Upload an image for the top</span>
+          <span class="muted">JPG or PNG · best at 1500 × 4000 px</span>
+        </label>
+        <input id="upload" type="file" accept="image/png,image/jpeg" class="sr-only">
+      </section>
+
+      <section class="logo-block">
+        <h3>Logo (choose one)</h3>
+        <div class="logos" id="logos"></div>
+        <h3>Placement</h3>
+        <div class="pills spots" id="spots"></div>
+        <div class="l2row" id="l2row" hidden>
+          <span>Logo 2 line color</span>
+          <button type="button" id="l2toggle" class="btn-outline small">White lines</button>
+        </div>
+      </section>
+    </aside>
+  </main>
+  <script type="module" src="../src/demo.js"></script>
+</body>
+</html>
